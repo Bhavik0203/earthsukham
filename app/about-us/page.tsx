@@ -6,6 +6,7 @@ import Achievements from '../components/Achievements';
 import TeamSection from '../components/TeamSection';
 import FAQ from '../components/FAQ';
 import CallToAction from '../components/CallToAction';
+import AwardsSection from '../components/awards';
 // import CoreValues from '../components/CoreValues';
 
 const valuesData = [
@@ -180,7 +181,7 @@ With a strong understanding of Pune's evolving micro-markets, our team connects 
           {/* Active Quantitative Performance Metrics Row */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12 text-center ">
             <CounterItem target={10} label="Years of Experience" />
-            <CounterItem target={500} suffix="+" label="Happy Families" />
+            <CounterItem target={2000} suffix="+" label="Happy Families" />
             <CounterItem target={15} suffix="+" label="Completed Properties" />
             <CounterItem target={100} suffix="%" label="Commitment to Quality" />
           </div>
@@ -249,7 +250,9 @@ With a strong understanding of Pune's evolving micro-markets, our team connects 
           </section>
           <Achievements/>
           <TeamSection/>
-          <FAQ/>
+<AwardsSection/>
+          
+          {/* <FAQ/> */}
           <CallToAction/>
     </div>
   );

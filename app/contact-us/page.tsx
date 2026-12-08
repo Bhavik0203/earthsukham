@@ -10,6 +10,7 @@ export default function ContactUs() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [selectedProject, setSelectedProject] = useState('');
   const [isProjectOpen, setIsProjectOpen] = useState(false);
+const OFFICE_ADDRESS = "Office 254, Vision 9, Pimple Saudagar, Pune, Maharashtra 411027";
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -45,7 +46,7 @@ export default function ContactUs() {
           <div className="w-full px-6">
             <div className="mx-auto w-full max-w-7xl">
               <div className="max-w-3xl">
-                <div className="text-sm font-semibold tracking-[0.2em] text-[#ffee50] font-sans">
+                <div className="text-sm font-semibold tracking-[0.2em] text-[#ffffff] font-sans">
                   Home / Contact Us
                 </div>
                 <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl font-sans">
@@ -170,21 +171,31 @@ export default function ContactUs() {
 
           <div>
             <h3 className="text-[22px] font-serif text-gray-800 mb-2">Email</h3>
-            <a href="mailto:earthsukham@gmail.com" className="text-[12px] text-gray-500 hover:text-[#9c7827] transition-colors uppercase tracking-widest cursor-pointer">
-              earthsukham@gmail.com
-            </a>
+            <div className="space-y-1">
+              <a href="mailto:info@earthsukham.com" className="text-[12px] text-gray-500 hover:text-[#9c7827] transition-colors uppercase tracking-widest block cursor-pointer">
+                info@earthsukham.com
+              </a>
+              <a href="mailto:sale@earthsukham.com" className="text-[12px] text-gray-500 hover:text-[#9c7827] transition-colors uppercase tracking-widest block cursor-pointer">
+                sale@earthsukham.com
+              </a>
+            </div>
           </div>
 
           <div>
             <h3 className="text-[22px] font-serif text-gray-800 mb-2">Social Connects</h3>
-            <a href="mailto:earthsukham@gmail.com" className="text-[12px] text-gray-500 hover:text-[#9c7827] transition-colors uppercase tracking-widest block mb-4 cursor-pointer">
-              earthsukham@gmail.com
-            </a>
+            <div className="space-y-1 mb-4">
+              <a href="mailto:info@earthsukham.com" className="text-[12px] text-gray-500 hover:text-[#9c7827] transition-colors uppercase tracking-widest block cursor-pointer">
+                info@earthsukham.com
+              </a>
+              <a href="mailto:sale@earthsukham.com" className="text-[12px] text-gray-500 hover:text-[#9c7827] transition-colors uppercase tracking-widest block cursor-pointer">
+                sale@earthsukham.com
+              </a>
+            </div>
             <div className="flex gap-3">
               <a href="https://www.facebook.com/share/19174hZJyb/" className="w-[30px] h-[30px] rounded flex items-center justify-center bg-[#1877F2] text-white hover:bg-blue-700 transition-colors cursor-pointer">
                 <FaFacebookF className="w-[14px] h-[14px]" />
               </a>
-              <a href="https://www.instagram.com/earthsukham?stkn=MTM0YndoZncyOWFkYw==" className="w-[30px] h-[30px] rounded flex items-center justify-center bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white hover:opacity-90 transition-opacity cursor-pointer">
+              <a href="https://www.instagram.com/earthsukham/" className="w-[30px] h-[30px] rounded flex items-center justify-center bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white hover:opacity-90 transition-opacity cursor-pointer">
                 <FaInstagram className="w-[16px] h-[16px]" />
               </a>
               {/* <a href="#" className="w-[30px] h-[30px] rounded flex items-center justify-center bg-[#FF0000] text-white hover:bg-red-700 transition-colors cursor-pointer">
@@ -199,6 +210,25 @@ export default function ContactUs() {
         </div>
 
       </div>
+
+      {/* Location Section */}
+    <section className="py-16 px-6 bg-[#FBF9F4]">
+  <div className="mx-auto max-w-7xl">
+
+    {/* Map - Full Width */}
+    <div className="relative w-full h-[420px]  rounded-2xl overflow-hidden border border-gray-200 shadow-md bg-white">
+      <iframe
+        title="Earth Sukham Office Location"
+        src={`https://www.google.com/maps?q=${encodeURIComponent(OFFICE_ADDRESS)}&z=16&output=embed`}
+        className="absolute inset-0 w-full h-full border-0"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    </div>
+
+  </div>
+</section>
       
       <FAQ />
     </div>

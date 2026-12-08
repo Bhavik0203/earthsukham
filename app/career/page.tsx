@@ -174,22 +174,37 @@ const BenefitsSection = () => {
         console.error('Error fetching job opportunities:', err);
         setError('Failed to load job opportunities. Please try again later.');
 
-        // Fallback data in case the API fails
+        // Fallback data in case the API fails or is not available
         setJobs([
           {
             id: 1,
             jobTitle: 'Senior Full Stack Developer',
-            link: '/careers/careerdetail?id=1'
+            link: '/career/Senior%20Full%20Stack%20Developer'
           },
           {
             id: 2,
-            jobTitle: 'Marketing Specialist',
-            link: '/careers/careerdetail?id=2'
+            jobTitle: 'Frontend Developer (React/Next.js)',
+            link: '/career/Frontend%20Developer'
           },
           {
             id: 3,
-            jobTitle: 'Product Manager',
-            link: '/careers/careerdetail?id=3'
+            jobTitle: 'Backend Developer (Node.js/Python)',
+            link: '/career/Backend%20Developer'
+          },
+          {
+            id: 4,
+            jobTitle: 'UI/UX Designer',
+            link: '/career/UI%20UX%20Designer'
+          },
+          {
+            id: 5,
+            jobTitle: 'Digital Marketing Manager',
+            link: '/career/Digital%20Marketing%20Manager'
+          },
+          {
+            id: 6,
+            jobTitle: 'Real Estate Sales Executive',
+            link: '/career/Real%20Estate%20Sales%20Executive'
           },
         ]);
       } finally {
@@ -219,7 +234,7 @@ const BenefitsSection = () => {
           <div className="w-full px-6">
             <div className="mx-auto w-full max-w-7xl">
               <div className="max-w-3xl">
-                <div className="text-xs md:text-sm font-semibold tracking-[0.2em] text-[#ffee50] font-sans uppercase">
+                <div className="text-xs md:text-sm font-semibold tracking-[0.2em] text-[#ffffff] font-sans uppercase">
                   Home / Careers
                 </div>
                 <h1 className="mt-3 md:mt-4 text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight tracking-tight text-white font-sans">

@@ -43,7 +43,7 @@ export default function Footer() {
               <a href="https://www.facebook.com/share/19174hZJyb/" className="flex h-[30px] w-[30px] items-center justify-center rounded bg-[#1877F2] text-white transition-colors hover:bg-blue-700">
                 <FaFacebookF className="h-[14px] w-[14px]" />
               </a>
-              <a href="https://www.instagram.com/earthsukham?stkn=MTM0YndoZncyOWFkYw==" className="flex h-[30px] w-[30px] items-center justify-center rounded bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white transition-opacity hover:opacity-90">
+              <a href="https://www.instagram.com/earthsukham/" className="flex h-[30px] w-[30px] items-center justify-center rounded bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white transition-opacity hover:opacity-90">
                 <FaInstagram className="h-[16px] w-[16px]" />
               </a>
               <a href="https://www.linkedin.com/company/earthsukham/" className="flex h-[30px] w-[30px] items-center justify-center rounded bg-[#0A66C2] text-white transition-colors hover:bg-blue-800">

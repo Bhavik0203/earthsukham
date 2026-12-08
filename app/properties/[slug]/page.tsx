@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Share2, Heart, Phone, Download, Bed, Bath, Maximize, CalendarDays, Check, Car, ArrowUp, ArrowDown, Sofa, Dumbbell, Waves, Footprints, Gamepad2, GlassWater, ChevronUp, ChevronDown, QrCode, Link as LinkIcon } from 'lucide-react';
 import { FaWhatsapp, FaFacebook, FaTwitter } from 'react-icons/fa';
+import QRCode from 'react-qr-code';
 import Calculators from '../../components/Calculators';
 
 const SIMILAR_PROPERTIES = [
@@ -93,6 +94,29 @@ export default function PropertyDetailsPage() {
 
         if (isMounted && data.success && data.data) {
           setProperty(data.data);
+          
+          // Update SEO metadata
+          if (data.data.seoTitle) {
+            document.title = data.data.seoTitle;
+          }
+          if (data.data.seoDescription) {
+            let metaDescription = document.querySelector('meta[name="description"]');
+            if (!metaDescription) {
+              metaDescription = document.createElement('meta');
+              metaDescription.setAttribute('name', 'description');
+              document.head.appendChild(metaDescription);
+            }
+            metaDescription.setAttribute('content', data.data.seoDescription);
+          }
+          if (data.data.seoKeywords) {
+            let metaKeywords = document.querySelector('meta[name="keywords"]');
+            if (!metaKeywords) {
+              metaKeywords = document.createElement('meta');
+              metaKeywords.setAttribute('name', 'keywords');
+              document.head.appendChild(metaKeywords);
+            }
+            metaKeywords.setAttribute('content', data.data.seoKeywords);
+          }
         }
 
         // Fetch similar properties from main properties endpoint
@@ -229,7 +253,7 @@ export default function PropertyDetailsPage() {
           <div className="w-full px-6">
             <div className="mx-auto w-full max-w-7xl">
               <div className="max-w-3xl">
-                <div className="text-sm font-semibold tracking-[0.2em] text-[#ffee50]">
+                <div className="text-sm font-semibold tracking-[0.2em] text-[#ffffff]">
                   Home / Properties / {property.propertyName}
                 </div>
                 <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl font-raleway">
@@ -293,7 +317,7 @@ export default function PropertyDetailsPage() {
                 </div>
               </div>
               <p className="text-[13px] text-gray-900 mb-2 font-medium">
-                By <span className="text-[#6c2bd9] uppercase tracking-wide cursor-pointer hover:underline">{property.developerName || 'Developer Partner'}</span>
+                By <span className="text-[#6c2bd9] uppercase tracking-wide cursor-pointer hover:underline">{property.builder || property.developerName || 'Developer Partner'}</span>
               </p>
               <p className="text-[14px] text-gray-500">
                 {property.location || property.city}
@@ -381,7 +405,7 @@ export default function PropertyDetailsPage() {
                 <div className="border border-[#b38e41]/30 rounded-lg flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 p-3 bg-white hover:shadow-md transition-shadow">
                   <Bed className="w-6 h-6 sm:w-7 sm:h-7 text-[#b38e41] font-light stroke-[1.5]" />
                   <div className="text-center sm:text-left leading-tight">
-                    <span className="block text-[14px] sm:text-[15px] font-bold text-gray-800">4</span>
+                    <span className="block text-[14px] sm:text-[15px] font-bold text-gray-800">{property.beds || 'N/A'}</span>
                     <span className="block text-[10px] sm:text-[12px] text-[#b38e41] font-medium uppercase tracking-wider">Beds</span>
                   </div>
                 </div>
@@ -389,7 +413,7 @@ export default function PropertyDetailsPage() {
                 <div className="border border-[#b38e41]/30 rounded-lg flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 p-3 bg-white hover:shadow-md transition-shadow">
                   <Bath className="w-6 h-6 sm:w-7 sm:h-7 text-[#b38e41] font-light stroke-[1.5]" />
                   <div className="text-center sm:text-left leading-tight">
-                    <span className="block text-[14px] sm:text-[15px] font-bold text-gray-800">3</span>
+                    <span className="block text-[14px] sm:text-[15px] font-bold text-gray-800">{property.baths || 'N/A'}</span>
                     <span className="block text-[10px] sm:text-[12px] text-[#b38e41] font-medium uppercase tracking-wider">Baths</span>
                   </div>
                 </div>
@@ -397,16 +421,16 @@ export default function PropertyDetailsPage() {
                 <div className="border border-[#b38e41]/30 rounded-lg flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 p-3 bg-white hover:shadow-md transition-shadow col-span-2 md:col-span-1">
                   <Maximize className="w-6 h-6 sm:w-7 sm:h-7 text-[#b38e41] font-light stroke-[1.5]" />
                   <div className="text-center sm:text-left leading-tight">
-                    <span className="block text-[13px] sm:text-[14px] font-bold text-gray-800 tracking-tight">769 - 1599 sq.ft</span>
+                    <span className="block text-[13px] sm:text-[14px] font-bold text-gray-800 tracking-tight">{property.carpetArea || 'N/A'} sq.ft</span>
                     <span className="block text-[10px] sm:text-[12px] text-[#b38e41] font-medium uppercase tracking-wider">Area</span>
                   </div>
                 </div>
-                {/* Year Built */}
+                {/* Possession */}
                 <div className="border border-[#b38e41]/30 rounded-lg flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 p-3 bg-white hover:shadow-md transition-shadow col-span-2 md:col-span-1">
                   <CalendarDays className="w-6 h-6 sm:w-7 sm:h-7 text-[#b38e41] font-light stroke-[1.5]" />
                   <div className="text-center sm:text-left leading-tight">
-                    <span className="block text-[14px] sm:text-[15px] font-bold text-gray-800">2026</span>
-                    <span className="block text-[10px] sm:text-[12px] text-[#b38e41] font-medium uppercase tracking-wider">Year Built</span>
+                    <span className="block text-[14px] sm:text-[15px] font-bold text-gray-800">{property.possession || 'N/A'}</span>
+                    <span className="block text-[10px] sm:text-[12px] text-[#b38e41] font-medium uppercase tracking-wider">Possession</span>
                   </div>
                 </div>
               </div>
@@ -422,24 +446,29 @@ export default function PropertyDetailsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Left Side: Data */}
                 <div className="flex flex-col justify-center gap-6">
-                  <p className="text-gray-800 text-xl font-bold">Near Nargis Dutt Rd, Chowk, Pali Hill, Pune</p>
-                  <ul className="space-y-4">
-                    <li className="flex items-center gap-2.5 text-gray-800 font-semibold text-[15px]">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#b38e41]" /> Linking Road Market - 2km
-                    </li>
-                    <li className="flex items-center gap-2.5 text-gray-800 font-semibold text-[15px]">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#b38e41]" /> S.V Road - 1km
-                    </li>
-                    <li className="flex items-center gap-2.5 text-gray-800 font-semibold text-[15px]">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#b38e41]" /> Khar Railway Station - 1.5 Km
-                    </li>
-                  </ul>
+                  <p className="text-gray-800 text-xl font-bold">{property.location || property.city || 'Location not specified'}</p>
+                  <p className="text-gray-600 text-[14px]">
+                    {property.city && property.location ? `${property.location}, ${property.city}` : property.city || 'Address details not available'}
+                  </p>
+                  {property.googleMapUrl && (
+                    <a 
+                      href={property.googleMapUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-[#b38e41] font-medium hover:underline text-[14px]"
+                    >
+                      View on Google Maps
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                      </svg>
+                    </a>
+                  )}
                 </div>
 
                 {/* Right Side: Map */}
                 <div className="relative h-[250px] md:h-full min-h-[250px] rounded-lg overflow-hidden border border-gray-200 shadow-sm">
                   <iframe
-                    src="https://maps.google.com/maps?q=Baner,+Pune&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    src={property.googleMapUrl ? property.googleMapUrl : `https://maps.google.com/maps?q=${encodeURIComponent(property.location || property.city || 'Pune')}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -451,6 +480,26 @@ export default function PropertyDetailsPage() {
               </div>
             </div>
           </div>
+
+          {/* Video Section */}
+          {property.youtubeUrl && (
+            <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden scroll-mt-28">
+              <div className="bg-[#fbf9f4] px-6 py-4 border-b border-gray-100">
+                <h2 className="text-[22px] font-serif text-gray-900 font-semibold">Property Video</h2>
+              </div>
+              <div className="p-6">
+                <div className="relative w-full aspect-video rounded-lg overflow-hidden">
+                  <iframe
+                    src={property.youtubeUrl}
+                    title="Property Video"
+                    className="absolute inset-0 w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Pros & Cons Card */}
           <div id="pros-and-cons" className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden scroll-mt-28">
@@ -469,8 +518,13 @@ export default function PropertyDetailsPage() {
                 </div>
                 {isProsOpen && (
                   <ul className="list-disc list-inside space-y-2 text-gray-700 text-[14px] px-2 pb-2">
-                    <li>Excellent location with easy access to major highways and city centers.</li>
-                    <li>Spacious layouts offering premium quality fittings and modern amenities.</li>
+                    {property.pros && property.pros.length > 0 ? (
+                      property.pros.map((pro: string, idx: number) => (
+                        <li key={idx}>{pro}</li>
+                      ))
+                    ) : (
+                      <li>No pros listed for this property.</li>
+                    )}
                   </ul>
                 )}
               </div>
@@ -486,8 +540,13 @@ export default function PropertyDetailsPage() {
                 </div>
                 {isConsOpen && (
                   <ul className="list-disc list-inside space-y-2 text-gray-700 text-[14px] px-2 pb-2">
-                    <li>Traffic congestion during peak office hours in the vicinity.</li>
-                    <li>Slightly higher maintenance charges compared to the market average.</li>
+                    {property.cons && property.cons.length > 0 ? (
+                      property.cons.map((con: string, idx: number) => (
+                        <li key={idx}>{con}</li>
+                      ))
+                    ) : (
+                      <li>No cons listed for this property.</li>
+                    )}
                   </ul>
                 )}
               </div>
@@ -506,36 +565,48 @@ export default function PropertyDetailsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 {/* Left Side: Tabs and Specs */}
                 <div>
-                  <div className="flex gap-6 border-b border-gray-200 mb-6">
-                    <button className="text-[17px] font-bold text-gray-900 pb-2 cursor-pointer">3BHK</button>
-                    <button className="text-[17px] font-bold text-[#b38e41] border-b-2 border-[#b38e41] pb-2 cursor-pointer">4BHK</button>
-                  </div>
-                  
-                  <p className="text-gray-700 font-medium text-[15px] mb-8">1768 Sqft</p>
-                  
-                  <div className="flex flex-wrap gap-4">
-                    <div className="border border-[#b38e41]/50 rounded-sm px-4 py-2 flex flex-col items-center justify-center min-w-[70px]">
-                      <div className="flex items-center gap-1.5 mb-0.5">
-                        <Bed className="w-4 h-4 text-[#b38e41] stroke-[1.5]" />
-                        <span className="text-[13px] font-bold text-gray-800">4</span>
+                  {property.configurationTypology && property.configurationTypology.length > 0 ? (
+                    <>
+                      <div className="flex gap-6 border-b border-gray-200 mb-6">
+                        {property.configurationTypology.map((config: any, idx: number) => (
+                          <button 
+                            key={idx}
+                            className={`${idx === 0 ? 'text-[17px] font-bold text-gray-900' : 'text-[17px] font-bold text-[#b38e41]'} ${idx === 0 ? '' : 'border-b-2 border-[#b38e41]'} pb-2 cursor-pointer`}
+                          >
+                            {config.typology}BHK
+                          </button>
+                        ))}
                       </div>
-                      <span className="text-[10px] text-[#b38e41] font-semibold">Beds</span>
-                    </div>
-                    <div className="border border-[#b38e41]/50 rounded-sm px-4 py-2 flex flex-col items-center justify-center min-w-[70px]">
-                      <div className="flex items-center gap-1.5 mb-0.5">
-                        <Bath className="w-4 h-4 text-[#b38e41] stroke-[1.5]" />
-                        <span className="text-[13px] font-bold text-gray-800">3</span>
+                      
+                      <p className="text-gray-700 font-medium text-[15px] mb-8">{property.configurationTypology[0].size} Sqft</p>
+                      
+                      <div className="flex flex-wrap gap-4">
+                        <div className="border border-[#b38e41]/50 rounded-sm px-4 py-2 flex flex-col items-center justify-center min-w-[70px]">
+                          <div className="flex items-center gap-1.5 mb-0.5">
+                            <Bed className="w-4 h-4 text-[#b38e41] stroke-[1.5]" />
+                            <span className="text-[13px] font-bold text-gray-800">{property.configurationTypology[0].typology}</span>
+                          </div>
+                          <span className="text-[10px] text-[#b38e41] font-semibold">Beds</span>
+                        </div>
+                        <div className="border border-[#b38e41]/50 rounded-sm px-4 py-2 flex flex-col items-center justify-center min-w-[70px]">
+                          <div className="flex items-center gap-1.5 mb-0.5">
+                            <Bath className="w-4 h-4 text-[#b38e41] stroke-[1.5]" />
+                            <span className="text-[13px] font-bold text-gray-800">{property.baths || 'N/A'}</span>
+                          </div>
+                          <span className="text-[10px] text-[#b38e41] font-semibold">Baths</span>
+                        </div>
+                        <div className="border border-[#b38e41]/50 rounded-sm px-4 py-2 flex flex-col items-center justify-center min-w-[70px]">
+                          <div className="flex items-center gap-1.5 mb-0.5">
+                            <Sofa className="w-4 h-4 text-[#b38e41] stroke-[1.5]" />
+                            <span className="text-[13px] font-bold text-gray-800">₹{property.configurationTypology[0].budget}</span>
+                          </div>
+                          <span className="text-[10px] text-[#b38e41] font-semibold">Budget</span>
+                        </div>
                       </div>
-                      <span className="text-[10px] text-[#b38e41] font-semibold">Baths</span>
-                    </div>
-                    <div className="border border-[#b38e41]/50 rounded-sm px-4 py-2 flex flex-col items-center justify-center min-w-[70px]">
-                      <div className="flex items-center gap-1.5 mb-0.5">
-                        <Sofa className="w-4 h-4 text-[#b38e41] stroke-[1.5]" />
-                        <span className="text-[13px] font-bold text-gray-800">1</span>
-                      </div>
-                      <span className="text-[10px] text-[#b38e41] font-semibold">Hall</span>
-                    </div>
-                  </div>
+                    </>
+                  ) : (
+                    <p className="text-gray-500">No configuration details available.</p>
+                  )}
                 </div>
 
                 {/* Right Side: Floor Plan */}
@@ -576,23 +647,122 @@ export default function PropertyDetailsPage() {
             </div>
           </div>
 
-          {/* QR Codes Card */}
+          {/* Property Details Card */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
             <div className="bg-[#fbf9f4] px-6 py-4 border-b border-gray-100">
-              <h2 className="text-[22px] font-serif text-gray-900 font-semibold">{property.propertyName} QR Codes</h2>
+              <h2 className="text-[22px] font-serif text-gray-900 font-semibold">Property Details</h2>
             </div>
-            <div className="p-6 space-y-4">
-              <div className="w-24 h-24 bg-white border border-gray-200 p-1 rounded-md">
-                <QrCode className="w-full h-full text-gray-800 stroke-[1]" />
+            <div className="p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div>
+                    <span className="text-[12px] text-gray-500 font-medium uppercase tracking-wider">Builder</span>
+                    <p className="text-[15px] font-semibold text-gray-900">{property.builder || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <span className="text-[12px] text-gray-500 font-medium uppercase tracking-wider">Project</span>
+                    <p className="text-[15px] font-semibold text-gray-900">{property.project || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <span className="text-[12px] text-gray-500 font-medium uppercase tracking-wider">RERA Number</span>
+                    <p className="text-[15px] font-semibold text-gray-900">{property.reraNumber || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <span className="text-[12px] text-gray-500 font-medium uppercase tracking-wider">Configuration</span>
+                    <p className="text-[15px] font-semibold text-gray-900">{property.configuration || 'N/A'}</p>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <span className="text-[12px] text-gray-500 font-medium uppercase tracking-wider">Quotation</span>
+                    <p className="text-[15px] font-semibold text-gray-900">{property.quotation || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <span className="text-[12px] text-gray-500 font-medium uppercase tracking-wider">USP</span>
+                    <p className="text-[15px] font-semibold text-gray-900">{property.usp || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <span className="text-[12px] text-gray-500 font-medium uppercase tracking-wider">Demerit</span>
+                    <p className="text-[15px] font-semibold text-gray-900">{property.demerit || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <span className="text-[12px] text-gray-500 font-medium uppercase tracking-wider">Client Remark</span>
+                    <p className="text-[15px] font-semibold text-gray-900">{property.clientRemark || 'N/A'}</p>
+                  </div>
+                </div>
               </div>
-              <p className="text-[12px] text-gray-600">
-                KP Life Republic Township details are available at: https://maharera.mahaonline.gov.in under registered project.
-              </p>
             </div>
           </div>
 
-          {/* Project Approved By Card */}
+          {/* Financial Metrics Card */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="bg-[#fbf9f4] px-6 py-4 border-b border-gray-100">
+              <h2 className="text-[22px] font-serif text-gray-900 font-semibold">Investment Metrics</h2>
+            </div>
+            <div className="p-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="text-center p-4 bg-[#f8f6f0] rounded-lg">
+                  <span className="block text-[12px] text-gray-500 font-medium uppercase">Cap Appreciation</span>
+                  <span className="block text-[18px] font-bold text-[#b38e41]">{property.capAppreciation || 'N/A'}</span>
+                </div>
+                <div className="text-center p-4 bg-[#f8f6f0] rounded-lg">
+                  <span className="block text-[12px] text-gray-500 font-medium uppercase">YoY ROI</span>
+                  <span className="block text-[18px] font-bold text-[#b38e41]">{property.yoyRoi || 'N/A'}</span>
+                </div>
+                <div className="text-center p-4 bg-[#f8f6f0] rounded-lg">
+                  <span className="block text-[12px] text-gray-500 font-medium uppercase">PSF Rate</span>
+                  <span className="block text-[18px] font-bold text-[#b38e41]">{property.psfRate || 'N/A'}</span>
+                </div>
+                <div className="text-center p-4 bg-[#f8f6f0] rounded-lg">
+                  <span className="block text-[12px] text-gray-500 font-medium uppercase">CP Margin</span>
+                  <span className="block text-[18px] font-bold text-[#b38e41]">{property.cpMargin || 'N/A'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* QR Codes Card */}
+          {property.reraNumber && (
+            <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+              <div className="bg-[#fbf9f4] px-6 py-4 border-b border-gray-100">
+                <h2 className="text-[22px] font-serif text-gray-900 font-semibold">RERA Verification</h2>
+              </div>
+              <div className="p-6 space-y-4">
+                <div className="flex flex-col sm:flex-row items-center gap-6">
+                  <div className="w-32 h-32 bg-white border-2 border-gray-200 p-2 rounded-lg flex items-center justify-center">
+                    <QRCode
+                      value={`https://maharera.mahaonline.gov.in/SearchList/Search?searchText=${property.reraNumber}`}
+                      size={120}
+                      level="H"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <div className="mb-2">
+                      <span className="text-[12px] text-gray-500 font-medium uppercase tracking-wider">RERA Number</span>
+                      <p className="text-[16px] font-bold text-gray-900">{property.reraNumber}</p>
+                    </div>
+                    <p className="text-[13px] text-gray-600 leading-relaxed">
+                      Scan the QR code to verify this property's RERA registration on the official Maharashtra RERA portal.
+                    </p>
+                    <a 
+                      href={`https://maharera.mahaonline.gov.in/SearchList/Search?searchText=${property.reraNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 mt-3 text-[#b38e41] font-medium hover:underline text-[14px]"
+                    >
+                      Verify on RERA Portal
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Project Approved By Card */}
+          {/* <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
             <div className="bg-[#fbf9f4] px-6 py-4 border-b border-gray-100">
               <h2 className="text-[22px] font-serif text-gray-900 font-semibold">Project Approved By</h2>
             </div>
@@ -605,53 +775,9 @@ export default function PropertyDetailsPage() {
                 ))}
               </div>
             </div>
-          </div>
+          </div> */}
 
-          {/* FAQ Card */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="bg-[#fbf9f4] px-6 py-4 border-b border-gray-100">
-              <h2 className="text-[22px] font-serif text-gray-900 font-semibold">Frequently Asked Question</h2>
-            </div>
-            <div className="p-6 space-y-3">
-              {[
-                {
-                  q: 'Which Is The Largest Kolte-Patil Project?',
-                  a: "Life Republic In Hinjewadi Is One Of Kolte-Patil's Largest Integrated Townships, Spread Across Approximately 390-400 Acres."
-                },
-                {
-                  q: 'Which Are The Luxury Projects By Kolte-Patil?',
-                  a: 'Information about luxury projects can be found on our main website.'
-                },
-                {
-                  q: 'Which Are The Luxury Projects By Kolte-Patil?',
-                  a: 'Information about luxury projects can be found on our main website.'
-                },
-                {
-                  q: 'Which Are The Luxury Projects By Kolte-Patil?',
-                  a: 'Information about luxury projects can be found on our main website.'
-                }
-              ].map((faq, idx) => (
-                <div key={idx} className="border border-[#e6dcc6] rounded-md overflow-hidden">
-                  <div 
-                    className={`px-5 py-4 flex justify-between items-center cursor-pointer transition-colors ${openFaq === idx ? 'bg-[#fbf9f4]' : 'bg-[#fdfcf9] hover:bg-[#fbf9f4]'}`}
-                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  >
-                    <span className="text-[14px] font-medium text-[#b38e41]">{faq.q}</span>
-                    {openFaq === idx ? (
-                      <ChevronUp className="w-4 h-4 text-[#b38e41]" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-[#b38e41]" />
-                    )}
-                  </div>
-                  {openFaq === idx && (
-                    <div className="px-5 py-4 border-t border-[#e6dcc6] bg-white">
-                      <p className="text-[13px] text-gray-800 font-medium leading-relaxed">{faq.a}</p>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+       
 
           {/* Calculators Card */}
           <div id="calculators" className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden scroll-mt-28">
@@ -751,6 +877,9 @@ export default function PropertyDetailsPage() {
                   <div className="w-8 h-8 rounded-full bg-[#fbf9f4] flex items-center justify-center text-[#b38e41] group-hover:bg-[#b38e41] group-hover:text-white transition-colors">
                     <ArrowUp className="w-4 h-4 rotate-45" />
                   </div>
+                </div>
+                <div className="mt-2 text-[11px] text-gray-400">
+                  {property.beds && `${property.beds} Beds`} {property.baths && `• ${property.baths} Baths`} {property.carpetArea && `• ${property.carpetArea} sq.ft`}
                 </div>
               </div>
             </a>

@@ -14,7 +14,7 @@ export default function TermsConditionsPage() {
             <h1 className="text-3xl md:text-4xl font-serif text-white font-normal tracking-wide">
               Terms & Conditions
             </h1>
-            <p className="text-xs text-[#ffee50] font-semibold tracking-[0.2em] mt-2 uppercase">
+            <p className="text-xs text-[#ffffff] font-semibold tracking-[0.2em] mt-2 uppercase">
               Last Updated: June 2026
             </p>
           </div>

@@ -113,11 +113,17 @@ interface SearchResultsProps {
   activePropertyType?: string;
   activeBudget?: string;
   activeStatus?: string;
+  activeLocation?: string;
+  activeCarpetArea?: string;
+  activePossession?: string;
+  activeTypology?: string;
+  activeTopLocation?: string;
+  buyRent?: string;
 }
 
 import { API_BASE_URL } from '../lib/api';
 
-const SearchResults: React.FC<SearchResultsProps> = ({ query, hasSearched, activePropertyType, activeBudget, activeStatus }) => {
+const SearchResults: React.FC<SearchResultsProps> = ({ query, hasSearched, activePropertyType, activeBudget, activeStatus, activeLocation, activeCarpetArea, activePossession, activeTypology, activeTopLocation, buyRent }) => {
   const [projects, setProjects] = useState<any[]>(mockProjects);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [scrollDirection, setScrollDirection] = useState<'left' | 'right'>('right');
@@ -173,7 +179,7 @@ const SearchResults: React.FC<SearchResultsProps> = ({ query, hasSearched, activ
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [hasSearched, query, activePropertyType, activeBudget, activeStatus, scrollDirection]);
+  }, [hasSearched, query, activePropertyType, activeBudget, activeStatus, activeLocation, activeCarpetArea, activePossession, activeTypology, activeTopLocation, buyRent, scrollDirection]);
 
   const handleScrollLeft = () => {
     setScrollDirection('left');
@@ -219,6 +225,30 @@ const SearchResults: React.FC<SearchResultsProps> = ({ query, hasSearched, activ
       if (activeBudget === "50 Lacs - 1 Cr" && (p.numericPrice < 5000000 || p.numericPrice > 10000000)) return false;
       if (activeBudget === "1 Cr - 2 Cr" && (p.numericPrice < 10000000 || p.numericPrice > 20000000)) return false;
       if (activeBudget === "Above 2 Cr" && p.numericPrice <= 20000000) return false;
+    }
+
+    // Filter by Location
+    if (activeLocation && !p.details.toLowerCase().includes(activeLocation.toLowerCase())) return false;
+
+    // Filter by Top Location
+    if (activeTopLocation && !p.details.toLowerCase().includes(activeTopLocation.toLowerCase())) return false;
+
+    // Filter by Typology (property type like 1 BHK, 2 BHK, etc.)
+    if (activeTypology && p.type !== activeTypology) return false;
+
+    // Filter by Possession status
+    if (activePossession) {
+      const possessionLower = activePossession.toLowerCase();
+      if (possessionLower === "ready to move" && !p.status.toLowerCase().includes("ready")) return false;
+      if (possessionLower === "within 6 months" && !p.status.toLowerCase().includes("under")) return false;
+      if (possessionLower === "within 1 year" && !p.status.toLowerCase().includes("under")) return false;
+      if (possessionLower === "above 1 year" && !p.status.toLowerCase().includes("under")) return false;
+    }
+
+    // Filter by Carpet Area (placeholder logic - would need actual carpet area data)
+    if (activeCarpetArea) {
+      // This would need actual carpet area data in the project object
+      // For now, just pass through as we don't have carpet area data
     }
 
     if (!searchQuery) return true; // Show all if empty search but matches tags

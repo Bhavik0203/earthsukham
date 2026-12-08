@@ -178,7 +178,7 @@ const CompareProperties = () => {
                     <div className="w-full px-6">
                         <div className="mx-auto w-full max-w-7xl">
                             <div className="max-w-3xl">
-                                <div className="text-sm font-semibold tracking-[0.2em] text-[#ffee50] font-sans">
+                                <div className="text-sm font-semibold tracking-[0.2em] text-[#ffffff] font-sans">
                                     Home / Compare Properties
                                 </div>
                                 <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl font-sans uppercase">

@@ -14,6 +14,7 @@ import CallToAction from "../app/components/CallToAction";
 import Footer from "./components/Footer";
 import KuberXBanner from "../app/components/KuberXBanner";
 import PropertyLinksSection from "./components/PropertyLinksSection";
+import BlogSection from "../app/components/BlogSection";
 
 export default async function Home({
   searchParams,
@@ -48,7 +49,8 @@ export default async function Home({
         <NewlyLaunched />
          <Testimonials />
         {/* <ProjectGallery /> */}
-        <FAQ />
+        {/* <FAQ /> */}
+        <BlogSection />
         <CallToAction />
         <PropertyLinksSection/>
       </main>

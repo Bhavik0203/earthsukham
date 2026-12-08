@@ -13,6 +13,7 @@ export default function Navbar() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [user, setUser] = useState<any>(null);
   const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
+  const [activeMediaDropdown, setActiveMediaDropdown] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -89,8 +90,36 @@ export default function Navbar() {
           <Link href="/about-us" className="hover:text-[#D4A373] transition cursor-pointer">About</Link>
           <Link href="/properties" className="hover:text-[#D4A373] transition cursor-pointer">Properties</Link>
           <Link href="/services" className="hover:text-[#D4A373] transition cursor-pointer">Services</Link>
-          <Link href="/blogs" className="hover:text-[#D4A373] transition cursor-pointer">Blogs</Link>
-          <Link href="/career" className="hover:text-[#D4A373] transition cursor-pointer">Career</Link>
+          <div 
+            className="relative"
+            onMouseEnter={() => setActiveMediaDropdown(true)}
+            onMouseLeave={() => setActiveMediaDropdown(false)}
+          >
+            <button className="hover:text-[#D4A373] transition cursor-pointer flex items-center gap-1">
+              Media
+              <svg className={`w-3 h-3 transition-transform ${activeMediaDropdown ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            {activeMediaDropdown && (
+              <div className="absolute top-full left-0 pt-2 w-48 z-50">
+                <div className="bg-white rounded-md shadow-lg py-1 border border-gray-100">
+                  <Link href="/blogs" className="block px-4 py-2 text-sm text-[#2C2C2C] hover:bg-gray-100 font-medium cursor-pointer">
+                    Blogs
+                  </Link>
+                  <Link href="/career" className="block px-4 py-2 text-sm text-[#2C2C2C] hover:bg-gray-100 font-medium cursor-pointer">
+                    Career
+                  </Link>
+                  <Link href="/tax-benefits" className="block px-4 py-2 text-sm text-[#2C2C2C] hover:bg-gray-100 font-medium cursor-pointer">
+                    Tax Benefits
+                  </Link>
+                  <Link href="/calculators" className="block px-4 py-2 text-sm text-[#2C2C2C] hover:bg-gray-100 font-medium cursor-pointer">
+                    Calculators
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
           <Link href="/contact-us" className="hover:text-[#D4A373] transition cursor-pointer">Contact</Link>
         </nav>
 
@@ -163,8 +192,36 @@ export default function Navbar() {
           <Link href="/about-us" className="hover:text-[#C19B54] transition cursor-pointer">About</Link>
           <Link href="/properties" className="hover:text-[#C19B54] transition cursor-pointer">Properties</Link>
           <Link href="/services" className="hover:text-[#C19B54] transition cursor-pointer">Services</Link>
-          <Link href="/career" className="hover:text-[#C19B54] transition cursor-pointer">Career</Link>
-          <Link href="/blogs" className="hover:text-[#C19B54] transition cursor-pointer">Blogs</Link>
+          <div 
+            className="relative"
+            onMouseEnter={() => setActiveMediaDropdown(true)}
+            onMouseLeave={() => setActiveMediaDropdown(false)}
+          >
+            <button className="hover:text-[#C19B54] transition cursor-pointer flex items-center gap-1">
+              Media
+              <svg className={`w-3 h-3 transition-transform ${activeMediaDropdown ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            {activeMediaDropdown && (
+              <div className="absolute top-full left-0 pt-2 w-48 z-50">
+                <div className="bg-white rounded-md shadow-lg py-1 border border-gray-100">
+                  <Link href="/blogs" className="block px-4 py-2 text-sm text-[#2C2C2C] hover:bg-gray-100 font-medium cursor-pointer">
+                    Blogs
+                  </Link>
+                  <Link href="/career" className="block px-4 py-2 text-sm text-[#2C2C2C] hover:bg-gray-100 font-medium cursor-pointer">
+                    Career
+                  </Link>
+                  <Link href="/tax-benefits" className="block px-4 py-2 text-sm text-[#2C2C2C] hover:bg-gray-100 font-medium cursor-pointer">
+                    Tax Benefits
+                  </Link>
+                  <Link href="/calculators" className="block px-4 py-2 text-sm text-[#2C2C2C] hover:bg-gray-100 font-medium cursor-pointer">
+                    Calculators
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
           <Link href="/contact-us" className="hover:text-[#C19B54] transition cursor-pointer">Contact</Link>
         </nav>
 
@@ -235,8 +292,15 @@ export default function Navbar() {
             <Link href="/about-us" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer">About</Link>
             <Link href="/properties" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer">Properties</Link>
             <Link href="/services" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer">Services</Link>
-            <Link href="/career" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer">Career</Link>
-            <Link href="/blogs" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer">Blogs</Link>
+            <div className="flex flex-col items-center gap-3">
+              <span className="text-[#C19B54] font-semibold">Media</span>
+              <div className="flex flex-col items-center gap-2 ml-4">
+                <Link href="/blogs" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer text-lg">Blogs</Link>
+                <Link href="/career" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer text-lg">Career</Link>
+                <Link href="/tax-benefits" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer text-lg">Tax Benefits</Link>
+                <Link href="/calculators" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer text-lg">Calculators</Link>
+              </div>
+            </div>
             <Link href="/contact-us" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#C19B54] transition cursor-pointer">Contact</Link>
             
             <div className="w-16 h-px bg-gray-200 my-1"></div>
